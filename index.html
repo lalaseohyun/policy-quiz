@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>정책제안서 작성마스터 TEST</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f1e8;--navy:#2c3e5c;--navy-d:#1f2d44;--gold:#d99a2b;--gold-d:#b87f1c;--ink:#2c3e5c;--muted:#6b7a8f;--line:#e5dfd0;--ok:#0f6e56;--ok-s:#e1f5ee;--bad:#a32d2d;--bad-s:#fcebeb}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding:24px 16px;font-weight:400}
+.wrap{max-width:760px;margin:0 auto}
+.hero{text-align:center;padding:60px 20px 40px}
+.label{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:1.5px;margin-bottom:18px}
+.hero h1{font-size:38px;font-weight:900;margin:0 0 12px;color:var(--navy);letter-spacing:-1px;line-height:1.3}
+.hero .en{font-size:46px;font-weight:900;color:var(--gold);letter-spacing:4px;margin:0 0 28px}
+.tag{color:var(--muted);font-size:15px;margin:0 0 36px;line-height:1.9}
+.tag b{color:var(--navy);font-weight:700}
+.start{background:var(--navy);color:#fff;border:none;padding:18px 48px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 4px 0 var(--navy-d);transition:all .15s}
+.start:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--navy-d)}
+.start:active{transform:translateY(2px);box-shadow:0 2px 0 var(--navy-d)}
+.info{display:flex;gap:12px;margin:40px auto 0;max-width:560px;flex-wrap:wrap}
+.it{flex:1;min-width:160px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;text-align:left}
+.it .ic{font-size:20px;margin-bottom:6px}
+.it .tt{font-weight:700;color:var(--navy);font-size:14px;margin-bottom:2px}
+.it .ds{font-size:12px;color:var(--muted)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:0 4px}
+.bar .ti{font-size:14px;font-weight:700;color:var(--navy)}
+.bar .pg{font-size:13px;color:var(--muted);font-weight:500}
+.pbar{height:6px;background:#e5dfd0;border-radius:999px;margin-bottom:20px;overflow:hidden}
+.pbar>div{height:100%;background:var(--gold);transition:width .3s}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:16px;box-shadow:0 2px 0 rgba(44,62,92,.04)}
+.bdg{display:inline-block;background:#fef4dd;color:var(--gold-d);font-size:12px;padding:5px 12px;border-radius:999px;margin-bottom:14px;font-weight:700}
+.q{font-size:17px;font-weight:700;margin:0 0 18px;line-height:1.55;color:var(--navy)}
+.opt{display:block;width:100%;text-align:left;background:#fafaf6;border:1.5px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:10px;cursor:pointer;font-size:14px;font-family:inherit;color:var(--ink);transition:all .15s;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--navy);background:#fff}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok-s);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:var(--bad-s);border-color:var(--bad);color:var(--bad);font-weight:700}
+.exp{margin-top:16px;padding:16px 18px;background:#fef4dd;border-left:4px solid var(--gold);border-radius:0 10px 10px 0;font-size:13px;color:#5c3d08;line-height:1.7}
+.exp b{color:var(--gold-d);font-weight:700}
+.nav{display:flex;justify-content:flex-end;margin-top:18px}
+.btn{background:var(--navy);color:#fff;border:none;padding:12px 28px;border-radius:10px;font-size:14px;cursor:pointer;font-family:inherit;font-weight:700}
+.btn:hover{background:var(--navy-d)}
+.btn:disabled{background:#b8c0cc;cursor:not-allowed}
+.btn.gold{background:var(--gold)}
+.btn.gold:hover{background:var(--gold-d)}
+.res{text-align:center;padding:36px 24px}
+.circle{width:140px;height:140px;border-radius:50%;background:var(--navy);margin:8px auto 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.circle .num{font-size:48px;font-weight:900;line-height:1}
+.circle .of{font-size:14px;opacity:.8;margin-top:4px}
+.pct{font-size:16px;color:var(--gold-d);font-weight:700;margin:8px 0 20px}
+.msg{font-size:15px;color:var(--navy);margin:16px 0 24px;line-height:1.8;background:#fef4dd;padding:20px;border-radius:12px;border:1px solid #f0e0b0;font-weight:500}
+.shr{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap;justify-content:center}
+.shr input{flex:1;min-width:180px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;background:#fafaf6}
+.shr input:focus{outline:none;border-color:var(--navy)}
+.bd{margin-top:28px;text-align:left;background:#fafaf6;padding:20px;border-radius:12px}
+.bd h3{font-size:15px;font-weight:700;margin:0 0 14px;color:var(--navy)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row:last-child{border-bottom:none}
+.row .rk{color:var(--gold-d);width:40px;font-weight:700}
+.row .nm{flex:1;color:var(--navy);font-weight:500}
+.row .sc{font-weight:700;color:var(--navy)}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:16px;line-height:1.7}
+.retry{background:transparent;color:var(--muted);border:1.5px solid var(--line);padding:10px 24px;border-radius:10px;font-family:inherit;font-size:13px;cursor:pointer;font-weight:500;margin-top:8px}
+.retry:hover{border-color:var(--navy);color:var(--navy)}
+</style>
+</head>
+<body>
+<div class="wrap"><div id="app"></div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, push, onValue, query, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAxybKuPJ5Ms7ina2uPGjjrxhkoM_woexM",
+  authDomain: "jeonbuk-policy-quiz.firebaseapp.com",
+  databaseURL: "https://jeonbuk-policy-quiz-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "jeonbuk-policy-quiz",
+  storageBucket: "jeonbuk-policy-quiz.firebasestorage.app",
+  messagingSenderId: "50798647413",
+  appId: "1:50798647413:web:71dd0c825a815c49f1803c"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const db = getDatabase(fbApp);
+window._fb = { db, ref, push, onValue, query, orderByChild, limitToLast };
+window.dispatchEvent(new Event('fb-ready'));
+</script>
+
+<script>
+const Q=[
+{s:"제안정책명",q:"실무 부서의 검토가 시작되는 '공식 제안서'의 제목으로 가장 적합한 것은?",o:["청년들의 꿈과 희망이 피어나는 전북특별자치도","(가칭) 청년 아지트: 우리가 만드는 새로운 전북","전북형 청년 주거 안심 매니저 운영 및 동행 지원 사업","\"집 구할 때 서럽지 않게\" 전북 청년 주거복지 프로젝트"],a:2,e:"정책명은 '사업명'처럼 <b>대상·내용·방식</b>이 한 줄에 담겨야 합니다. 감성적 슬로건이나 가칭은 내부 검토 단계에서 신뢰를 떨어뜨려요."},
+{s:"제안정책명",q:"'청년 일자리' 분과 공식 제안서의 정책명으로 가장 바람직한 것은?",o:["전북 청년들의 내 일을 위한 행복한 동행","전북 인공지능(AI) 산업 맞춤형 청년 실무 인재 양성 및 취업 연계 사업","우리 지역 기업 알기: 전북 기업 탐방 프로젝트","청년이 일하기 좋은 전북 만들기 캠페인"],a:1,e:"<b>산업 분야 + 대상 + 사업방식 + 목표</b>가 모두 포함되어야 예산 부서가 사업의 윤곽을 즉시 파악할 수 있습니다."},
+{s:"필요성",q:"'필요성' 파트 작성 시 가장 좋은 논리적 3단계 구조는?",o:["전국적·사회적 현황 → 전북 지역 특수성 → 본 정책의 필요성","개인적 불편함 → 친구 사례 → 내 요구사항","전체 예산 규모 → 기대효과 → 사업 세부 내용","타 지자체 사례 → 전북 예산 부족 → 기존 사업 폐지"],a:0,e:"필요성은 <b>거시(전국) → 미시(전북) → 결론(우리 정책)</b>의 깔때기 구조가 가장 강력합니다."},
+{s:"필요성",q:"'필요성' 파트에 기술할 문구로 가장 적절하지 않은 것은?",o:["전북 청년 1인 가구의 40%가 주거비로 식비를 절감 (통계)","본 제안자는 우울감을 느꼈고, 도가 책임져야 한다 (감정 호소)","대중교통 불균형이 청년 이동권 제한으로 이어짐","청년정책 정보 파편화로 수혜 불평등 발생"],a:1,e:"행정 문서에서 <b>개인 감정 호소나 '책임져라' 식 표현</b>은 객관성을 잃게 만듭니다. 통계·구조적 진단으로 치환하세요."},
+{s:"필요성",q:"\"버스가 너무 안 와서 차 없는 청년들은 서러워요\"를 가장 전문적으로 다듬은 것은?",o:["배차 간격이 길어 약속에 늦는 불편 해소 필요","차량 구입비 지원 필요","대중교통 불균형에 따른 청년 이동권 격차 심화 및 정주 여건 악화","버스 기사님 친절 교육 강화"],a:2,e:"'서럽다'는 감정은 <b>'이동권 격차', '정주 여건'</b>이라는 행정 언어로 치환되어야 정책 언어가 됩니다."},
+{s:"사업내용",q:"'사업대상'을 기술할 때 예산 산출이 가장 용이한 방식은?",o:["전북 거주 만 18~39세 청년 전체","주거비 부담을 느끼는 모든 청년","전북 6개월 이상 거주 만 19~34세 미취업 청년 100명 (중위소득 150% 이하)","청년정책에 관심 있는 청년 누구나"],a:2,e:"<b>거주요건 + 연령 + 상태 + 인원수 + 소득기준</b>이 명시되어야 단가 × 인원으로 예산이 즉시 산출됩니다."},
+{s:"사업내용",q:"'청년 방구하기 동행지원 사업'의 사업내용을 가장 전문적으로 기술한 것은?",o:["전문가가 같이 가서 집을 봐주는 사업","전문가 1:1 매칭 현장 동행, 계약서 사전 검토, 온라인 매칭 시스템 운영, 운영인력 2명 고용","전세사기 예방 교육과 좋은 집 고르는 법 안내","사업비 7,800만원으로 주거 불안 해소 활동 전개"],a:1,e:"사업내용은 <b>구체적 활동 + 전달 방식 + 투입 인력</b>이 명확해야 합니다. 두루뭉술한 표현은 실행계획 부재로 해석돼요."},
+{s:"유사사례",q:"제안서에 '유사사례'와 '법령 근거'를 공들여 넣어야 하는 결정적 이유는?",o:["타 지자체와 예산을 나누기 위해","행정적 '실행 가능성'을 증명하고 중복 투입 우려를 불식시키기 위해","페이지 분량을 늘려 성실함을 보여주기 위해","공무원의 자료 조사 수고를 덜어주기 위해"],a:1,e:"유사사례는 <b>'실행 가능성 증빙'과 '차별점 명시'</b>의 두 축으로 작동합니다. 중복사업 우려는 곧 반려 사유예요."},
+{s:"유사사례",q:"유사사례를 찾은 후 제안서에 '작성'할 때 가장 전략적인 방식은?",o:["검색 내용을 그대로 복사하기","\"전북에는 없으니 무조건 도입\" 강조","장단점 분석 후 전북 지역 특수성에 맞춘 '보완된 차별점' 명시","유사사례가 많으면 숨기기"],a:2,e:"<b>'타 지역 사례 + 한계점 + 우리 지역 특수성 반영한 개선안'</b>의 3단 구조가 가장 강력한 설득 논리입니다."},
+{s:"기대효과",q:"'기대효과' 작성 시 고려해야 할 두 가지 필수 관점은?",o:["행정 비용 절감 + 공무원 업무 경감","단기 금전 이익 + 홍보 효과","당사자(청년) 삶의 질 변화 + 지역사회·행정의 공익적 기여","청년 실시간 반응 + 만족도 조사"],a:2,e:"기대효과는 <b>'수혜자 관점'과 '공익적 관점'</b>의 두 축으로 작성해야 정책의 정당성이 완성됩니다."}
+];
+const app=document.getElementById('app');
+let stage='intro',idx=0,ans=[];
+function r(){if(stage==='intro')rI();else if(idx<Q.length)rQ();else rR();}
+function rI(){
+app.innerHTML=`<div class="hero"><div class="label">LAAIN.LAB × 정책제안서 교육</div><h1>정책제안서 작성마스터</h1><div class="en">TEST</div><p class="tag"><b>10문항으로 점검하는 청년정책 제안서 작성 실력!</b><br>실무 부서가 검토하는 진짜 제안서, 어떻게 써야 통과될까요?</p><button class="start" id="s">테스트 시작하기 →</button><div class="info"><div class="it"><div class="ic">📝</div><div class="tt">10문항 · 5개 섹션</div><div class="ds">정책명부터 기대효과까지</div></div><div class="it"><div class="ic">🏆</div><div class="tt">실시간 명예의 전당</div><div class="ds">참여자 점수 자동 합산</div></div></div></div>`;
+document.getElementById('s').onclick=()=>{stage='quiz';r();};}
+function rQ(){
+const q=Q[idx],c=ans[idx],p=Math.round(idx/Q.length*100);
+app.innerHTML=`<div class="bar"><span class="ti">정책제안서 작성마스터 TEST</span><span class="pg">${idx+1} / ${Q.length}</span></div><div class="pbar"><div style="width:${p}%"></div></div><div class="card"><span class="bdg">${q.s}</span><p class="q">${q.q}</p><div id="o">${q.o.map((t,i)=>`<button class="opt" data-i="${i}">${i+1}. ${t}</button>`).join('')}</div><div id="x"></div><div class="nav"><button class="btn" id="n" disabled>${idx===Q.length-1?'결과 보기 →':'다음 →'}</button></div></div>`;
+if(c!=null)sA(c);
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ans[idx]!=null)return;ans[idx]=parseInt(b.dataset.i);sA(ans[idx]);});
+document.getElementById('n').onclick=()=>{idx++;r();};}
+function sA(c){
+const q=Q[idx];
+document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('ok');else if(i===c)b.classList.add('no');});
+const ok=c===q.a;
+document.getElementById('x').innerHTML=`<div class="exp"><b>${ok?'✓ 정답!':'✗ 정답은 '+(q.a+1)+'번'}</b><br>${q.e}</div>`;
+document.getElementById('n').disabled=false;}
+function rR(){
+const cr=ans.filter((a,i)=>a===Q[i].a).length,p=Math.round(cr/Q.length*100);
+let m;
+if(p>=90)m="🌟 <b>최고예요!</b> 이미 제안서 마스터입니다.<br>자만하지 말고, 으쌰으쌰 우리 청년들 함께 도와줘요!";
+else if(p>=70)m="👏 <b>훌륭해요!</b> 핵심 구조를 잘 잡고 있어요.<br>조금만 더 다듬으면 완벽한 제안서가 됩니다.";
+else if(p>=50)m="💪 <b>좋은 출발!</b> 기본기가 보여요.<br>해설 한 번 더 읽어보면 금방 늘어요.";
+else m="🌱 <b>힘내요!</b> 처음은 다 그래요.<br>같이 해봐요 — 한 문제씩 곱씹으면 분명 보입니다.";
+app.innerHTML=`<div class="card res"><p style="color:var(--muted);margin:0;font-size:14px;font-weight:500">당신의 점수</p><div class="circle"><div class="num">${cr}</div><div class="of">/ ${Q.length}</div></div><div class="pct">${p}점</div><div class="msg">${m}</div><div class="shr"><input id="nm" placeholder="닉네임을 입력해주세요" maxlength="12"><button class="btn gold" id="sv">점수 등록</button></div><button class="retry" onclick="location.reload()">다시 풀어보기</button><div class="bd"><h3>🏆 명예의 전당 (실시간)</h3><div id="b"><div class="empty">불러오는 중...</div></div></div></div>`;
+document.getElementById('sv').onclick=async()=>{
+  const nm=document.getElementById('nm').value.trim();
+  if(!nm)return alert('닉네임을 입력해주세요');
+  if(!window._fb){alert('Firebase 연결 대기 중... 잠시 후 다시 시도해주세요');return;}
+  try{
+    const {db,ref,push}=window._fb;
+    await push(ref(db,'scores'),{nm,sc:cr,p,t:Date.now()});
+    document.getElementById('sv').textContent='등록 완료 ✓';
+    document.getElementById('sv').disabled=true;
+  }catch(e){alert('등록 실패: '+e.message);}};
+const tryLoad=()=>{if(window._fb)lB();else setTimeout(tryLoad,200);};
+tryLoad();}
+function lB(){
+const b=document.getElementById('b');
+if(!b)return;
+const {db,ref,onValue,query,orderByChild,limitToLast}=window._fb;
+const q=query(ref(db,'scores'),orderByChild('sc'),limitToLast(50));
+onValue(q,(snap)=>{
+  const items=[];
+  snap.forEach(c=>items.push(c.val()));
+  if(!items.length){b.innerHTML='<div class="empty">아직 등록된 점수가 없어요.<br>첫 주인공이 되어보세요!</div>';return;}
+  items.sort((a,b)=>b.sc-a.sc||a.t-b.t);
+  b.innerHTML=items.slice(0,10).map((it,i)=>`<div class="row"><span class="rk">${i+1}위</span><span class="nm">${it.nm}</span><span class="sc">${it.sc}/10</span></div>`).join('');
+},(err)=>{b.innerHTML='<div class="empty">⚠️ 보안 규칙 확인 필요<br>'+err.message+'</div>';});}
+r();
+</script>
+</body>
+</html>
