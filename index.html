@@ -20,7 +20,9 @@ body{margin:0;font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:v
 .start:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--navy-d)}
 .start:active{transform:translateY(2px);box-shadow:0 2px 0 var(--navy-d)}
 .info{display:flex;gap:12px;margin:36px auto 0;max-width:560px;flex-wrap:wrap}
-.it{flex:1;min-width:160px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;text-align:left}
+.it{flex:1;min-width:160px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;text-align:left;transition:all .15s}
+.it.click{cursor:pointer}
+.it.click:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 4px 12px rgba(217,154,43,.15)}
 .it .ic{font-size:20px;margin-bottom:6px}
 .it .tt{font-weight:700;color:var(--navy);font-size:14px;margin-bottom:2px}
 .it .ds{font-size:12px;color:var(--muted)}
@@ -64,8 +66,6 @@ body{margin:0;font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:v
 .empty{color:var(--muted);font-size:13px;text-align:center;padding:16px;line-height:1.7}
 .retry{background:transparent;color:var(--muted);border:1.5px solid var(--line);padding:10px 24px;border-radius:10px;font-family:inherit;font-size:13px;cursor:pointer;font-weight:500;margin-top:8px}
 .retry:hover{border-color:var(--navy);color:var(--navy)}
-.hall-link{display:inline-block;margin-top:24px;background:#fff;border:1.5px solid var(--line);color:var(--navy);padding:14px 28px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
-.hall-link:hover{border-color:var(--gold);color:var(--gold-d)}
 .back{background:transparent;color:var(--muted);border:1.5px solid var(--line);padding:10px 24px;border-radius:10px;font-family:inherit;font-size:13px;cursor:pointer;font-weight:500;margin-bottom:20px}
 .back:hover{border-color:var(--navy);color:var(--navy)}
 .hall-page{padding:30px 0}
@@ -78,7 +78,7 @@ body{margin:0;font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:v
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getDatabase, ref, push, onValue, query, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAxybKuPJ5Ms7ina2uPGjjrxhkoM_woexM",
@@ -92,8 +92,7 @@ const firebaseConfig = {
 
 const fbApp = initializeApp(firebaseConfig);
 const db = getDatabase(fbApp);
-window._fb = { db, ref, push, onValue, query, orderByChild, limitToLast };
-window.dispatchEvent(new Event('fb-ready'));
+window._fb = { db, ref, push, onValue };
 </script>
 
 <script>
@@ -113,9 +112,9 @@ const app=document.getElementById('app');
 let stage='intro',idx=0,ans=[];
 function r(){if(stage==='intro')rI();else if(stage==='hall')rH();else if(idx<Q.length)rQ();else rR();}
 function rI(){
-app.innerHTML=`<div class="hero"><div class="label">LAAIN.LAB × 정책제안서 교육</div><h1>정책제안서 작성마스터</h1><div class="en">TEST</div><p class="tag"><b>10문항으로 점검하는 청년정책 제안서 작성 실력!</b><br>실무 부서가 검토하는 진짜 제안서, 어떻게 써야 통과될까요?</p><button class="start" id="s">테스트 시작하기 →</button><br><button class="hall-link" id="h">🏆 명예의 전당 보기</button><div class="info"><div class="it"><div class="ic">📝</div><div class="tt">10문항 · 5개 섹션</div><div class="ds">정책명부터 기대효과까지</div></div><div class="it"><div class="ic">🏆</div><div class="tt">실시간 명예의 전당</div><div class="ds">참여자 점수 자동 합산</div></div></div></div>`;
+app.innerHTML=`<div class="hero"><div class="label">LAAIN.LAB × 정책제안서 교육</div><h1>정책제안서 작성마스터</h1><div class="en">TEST</div><p class="tag"><b>10문항으로 점검하는 청년정책 제안서 작성 실력!</b><br>실무 부서가 검토하는 진짜 제안서, 어떻게 써야 통과될까요?</p><button class="start" id="s">테스트 시작하기 →</button><div class="info"><div class="it"><div class="ic">📝</div><div class="tt">10문항 · 5개 섹션</div><div class="ds">정책명부터 기대효과까지</div></div><div class="it click" id="hall"><div class="ic">🏆</div><div class="tt">실시간 명예의 전당 →</div><div class="ds">참여자 점수 보러가기</div></div></div></div>`;
 document.getElementById('s').onclick=()=>{stage='quiz';idx=0;ans=[];r();};
-document.getElementById('h').onclick=()=>{stage='hall';r();};}
+document.getElementById('hall').onclick=()=>{stage='hall';r();};}
 function rH(){
 app.innerHTML=`<div class="hall-page"><button class="back" id="bk">← 첫 화면으로</button><h2>🏆 명예의 전당</h2><p class="sub">실시간으로 갱신되는 참여자 점수 TOP 10</p><div class="card"><div id="b"><div class="empty">불러오는 중...</div></div></div><div style="text-align:center;margin-top:20px"><button class="start" id="st">나도 도전하기 →</button></div></div>`;
 document.getElementById('bk').onclick=()=>{stage='intro';r();};
@@ -157,19 +156,20 @@ tryLoad();}
 function lB(){
 const b=document.getElementById('b');
 if(!b||!window._fb)return;
-const {db,ref,onValue,query,orderByChild,limitToLast}=window._fb;
-const q=query(ref(db,'scores'),orderByChild('sc'),limitToLast(50));
-onValue(q,(snap)=>{
+const {db,ref,onValue}=window._fb;
+// orderByChild 안 씀! 그냥 전체 가져와서 JS에서 정렬
+onValue(ref(db,'scores'),(snap)=>{
   const items=[];
-  snap.forEach(c=>items.push(c.val()));
+  snap.forEach(c=>{const v=c.val();if(v&&typeof v.sc==='number')items.push(v);});
   const cur=document.getElementById('b');
   if(!cur)return;
   if(!items.length){cur.innerHTML='<div class="empty">아직 등록된 점수가 없어요.<br>첫 주인공이 되어보세요!</div>';return;}
+  // 점수 높은 순, 동점이면 먼저 등록한 사람 우선
   items.sort((a,b)=>b.sc-a.sc||a.t-b.t);
   cur.innerHTML=items.slice(0,10).map((it,i)=>`<div class="row"><span class="rk">${i+1}위</span><span class="nm">${it.nm}</span><span class="sc">${it.sc}/10</span></div>`).join('');
 },(err)=>{
   const cur=document.getElementById('b');
-  if(cur)cur.innerHTML='<div class="empty">⚠️ Firebase 규칙 확인 필요<br><span style="font-size:11px">'+err.message+'</span></div>';
+  if(cur)cur.innerHTML='<div class="empty">⚠️ 불러오기 실패<br><span style="font-size:11px">'+err.message+'</span></div>';
 });}
 r();
 </script>
